@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>imtiaz ahmed shovon</title>
+
+<style>
+:root {
+    --bg: #f6f3ee;
+    --text-main: #1f1f1f;
+    --text-muted: #555555;
+
+    --accent-blue: #2b6cb0;
+    --accent-green: #2f855a;
+
+    --max-width: 960px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #121212;
+        --text-main: #e6e6e6;
+        --text-muted: #aaaaaa;
+        --accent-blue: #63b3ed;
+        --accent-green: #68d391;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family:
+        ui-monospace,
+        sfmono-regular,
+        menlo,
+        monaco,
+        consolas,
+        "liberation mono",
+        "courier new",
+        monospace;
+
+    background: var(--bg);
+    color: var(--text-main);
+    line-height: 1.65;
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem;
+}
+
+/* typography */
+h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+}
+
+.availability {
+    font-size: 0.85rem;
+    color: var(--accent-green);
+    margin-bottom: 2.5rem;
+}
+
+h2 {
+    font-size: 0.85rem;
+    text-transform: lowercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    margin: 3rem 0 1rem;
+}
+
+p {
+    font-size: 1rem;
+    margin-bottom: 1.4rem;
+}
+
+/* links */
+a {
+    color: var(--accent-blue);
+    text-decoration: underline;
+}
+
+a:hover {
+    color: var(--accent-green);
+}
+
+/* separators */
+.hr {
+    border-top: 1px dotted var(--text-muted);
+    margin: 2.5rem 0;
+}
+
+/* skills */
+.skill-row {
+    margin-bottom: 1.2rem;
+}
+
+.skill-label {
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.skill-value {
+    margin-top: 0.2rem;
+}
+
+/* contact */
+.contact-list a {
+    margin-right: 1rem;
+}
+
+/* footer */
+footer {
+    margin-top: 4rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <h1>imtiaz ahmed shovon</h1>
+    <div class="subtitle">
+        systems-focused engineer · cse student · tinkerer
+    </div>
+    <div class="availability">
+        open to internships / part-time / freelance
+    </div>
+</header>
+
+<div class="hr"></div>
+
+<section id="contact">
+    <h2>contact</h2>
+
+    <div class="contact-list">
+        <a href="mailto:ia.shovon@tuta.io">email</a>
+        <a href="https://github.com/shovon05" target="_blank">github</a>
+        <a href="https://www.linkedin.com/in/shovon05/" target="_blank">linkedin</a>
+        <a href="https://coff.ee/shovon05" target="_blank">coffee</a>
+    </div>
+</section>
+
+<div class="hr"></div>
+
+<section id="skills">
+    <h2>skills</h2>
+
+    <div class="skill-row">
+        <div class="skill-label">languages</div>
+        <div class="skill-value">
+            java (primary), c++ (working knowledge), typescript
+        </div>
+    </div>
+
+    <div class="skill-row">
+        <div class="skill-label">tools & environment</div>
+        <div class="skill-value">
+            git & github, linux / unix-like systems, android system modification,
+            custom rom & kernel experiments, cad tools, ai-assisted workflows
+        </div>
+    </div>
+
+    <div class="skill-row">
+        <div class="skill-label">core concepts</div>
+        <div class="skill-value">
+            oop, data structures & algorithms, system-level thinking,
+            hardware–software integration, embedded systems
+        </div>
+    </div>
+</section>
+
+<div class="hr"></div>
+
+<section id="about">
+    <h2>about</h2>
+
+    <p>
+        i'm a computer science engineering student and a cs engineer in progress.
+        i like working close to the system — things that interact with real
+        constraints instead of abstractions floating in the air.
+    </p>
+
+    <p>
+        i usually start solving problems away from the keyboard.
+        pen, paper, rough diagrams, thought experiments.
+        i try to understand how something should behave before
+        telling a machine what to do.
+    </p>
+
+    <p>
+        reliability and simplicity matter more to me than cleverness.
+        if something works predictably and is easy to reason about,
+        that’s a win.
+    </p>
+
+    <p>
+        i spend a lot of time with linux, unix-like systems, android internals,
+        custom roms and kernels — mostly for learning, breaking things,
+        and then fixing them again.
+    </p>
+</section>
+
+<footer>
+    <p>
+        © <script>document.write(new Date().getFullYear())</script>
+        — continuously evolving, occasionally breaking things.
+    </p>
+</footer>
+
+</div>
+</body>
+</html>
