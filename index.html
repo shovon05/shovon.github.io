@@ -3,8 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
 
 <title>imtiaz ahmed shovon</title>
+
+<script>
+if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    document.documentElement.classList.add('js-motion');
+}
+</script>
 
 <style>
 :root {
@@ -16,6 +25,11 @@
     --accent-green: #2f855a;
 
     --max-width: 960px;
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration-fast: 180ms;
+    --duration-base: 340ms;
+    --duration-reveal: 620ms;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -30,6 +44,11 @@
 
 * {
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -47,6 +66,17 @@ body {
     background: var(--bg);
     color: var(--text-main);
     line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition:
+        background-color var(--duration-base) var(--ease-out),
+        color var(--duration-base) var(--ease-out);
+}
+
+::selection {
+    background: color-mix(in srgb, var(--accent-blue) 22%, transparent);
+    color: var(--text-main);
 }
 
 .container {
@@ -59,19 +89,48 @@ body {
 h1 {
     font-size: 2.2rem;
     font-weight: 700;
-    margin-bottom: 0.2rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin: 0 0 0.35rem;
 }
 
 .subtitle {
     font-size: 0.95rem;
     color: var(--text-muted);
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.45rem;
 }
 
 .availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
     font-size: 0.85rem;
     color: var(--accent-green);
     margin-bottom: 2.5rem;
+}
+
+.availability::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    flex-shrink: 0;
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-green) 55%, transparent);
+    animation: pulse-ring 2.8s var(--ease-out) infinite;
+}
+
+@keyframes pulse-ring {
+    0% {
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-green) 50%, transparent);
+    }
+    70% {
+        box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent-green) 0%, transparent);
+    }
+    100% {
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-green) 0%, transparent);
+    }
 }
 
 h2 {
@@ -80,37 +139,127 @@ h2 {
     letter-spacing: 0.12em;
     color: var(--text-muted);
     margin: 3rem 0 1rem;
+    transition:
+        color var(--duration-base) var(--ease-out),
+        letter-spacing var(--duration-base) var(--ease-out);
+}
+
+section:hover h2,
+section:focus-within h2 {
+    color: var(--text-main);
+    letter-spacing: 0.14em;
 }
 
 p {
     font-size: 1rem;
-    margin-bottom: 1.4rem;
+    margin: 0 0 1.4rem;
+    text-wrap: pretty;
 }
 
 /* links */
 a {
     color: var(--accent-blue);
     text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.24em;
+    text-decoration-color: color-mix(in srgb, var(--accent-blue) 55%, transparent);
+    transition:
+        color var(--duration-fast) var(--ease-out),
+        text-decoration-color var(--duration-fast) var(--ease-out),
+        text-underline-offset var(--duration-fast) var(--ease-out),
+        opacity var(--duration-fast) var(--ease-out),
+        transform var(--duration-fast) var(--ease-out);
 }
 
 a:hover {
     color: var(--accent-green);
+    text-decoration-color: var(--accent-green);
+    text-underline-offset: 0.36em;
+}
+
+a:active {
+    transform: translateY(1px);
+}
+
+a:focus-visible {
+    outline: 1px dashed var(--accent-blue);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+/* external link arrow micro-interaction */
+a[target="_blank"] {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.22em;
+}
+
+a[target="_blank"]::after {
+    content: "↗";
+    display: inline-block;
+    font-size: 0.78em;
+    line-height: 1;
+    opacity: 0.45;
+    text-decoration: none;
+    transition:
+        transform var(--duration-fast) var(--ease-out),
+        opacity var(--duration-fast) var(--ease-out);
+}
+
+a[target="_blank"]:hover::after,
+a[target="_blank"]:focus-visible::after {
+    opacity: 1;
+    transform: translate(2px, -2px);
 }
 
 /* separators */
 .hr {
     border-top: 1px dotted var(--text-muted);
     margin: 2.5rem 0;
+    transform-origin: left center;
 }
 
 /* skills */
 .skill-row {
+    position: relative;
     margin-bottom: 1.2rem;
+    transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.skill-row:last-child {
+    margin-bottom: 0;
+}
+
+.skill-row::before {
+    content: "";
+    position: absolute;
+    left: -0.85rem;
+    top: 0.2rem;
+    bottom: 0.2rem;
+    width: 2px;
+    background: var(--accent-green);
+    border-radius: 1px;
+    opacity: 0;
+    transform: scaleY(0.35);
+    transform-origin: center;
+    transition:
+        opacity var(--duration-fast) var(--ease-out),
+        transform var(--duration-base) var(--ease-out);
+}
+
+.skill-row:hover::before {
+    opacity: 0.85;
+    transform: scaleY(1);
 }
 
 .skill-label {
     font-weight: 700;
     color: var(--text-muted);
+    transition: color var(--duration-fast) var(--ease-out);
+}
+
+.skill-row:hover .skill-label {
+    color: var(--text-main);
 }
 
 .skill-value {
@@ -118,8 +267,15 @@ a:hover {
 }
 
 /* contact */
-.contact-list a {
-    margin-right: 1rem;
+.contact-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.65rem 1.35rem;
+}
+
+.contact-list:has(a:hover) a:not(:hover) {
+    opacity: 0.55;
 }
 
 /* footer */
@@ -128,6 +284,63 @@ footer {
     font-size: 0.8rem;
     color: var(--text-muted);
 }
+
+footer p {
+    font-size: inherit;
+    margin-bottom: 0;
+}
+
+/* scroll & entrance choreography */
+.js-motion [data-reveal] {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+        opacity var(--duration-reveal) var(--ease-out),
+        transform var(--duration-reveal) var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-motion [data-reveal="line"] {
+    transform: scaleX(0);
+    transition:
+        opacity var(--duration-reveal) var(--ease-out),
+        transform 720ms var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-motion [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.js-motion [data-reveal="line"].is-visible {
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 2.5rem 1.25rem;
+    }
+
+    .skill-row::before {
+        left: -0.65rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
 </style>
 </head>
 
@@ -135,41 +348,42 @@ footer {
 <div class="container">
 
 <header>
-    <h1>imtiaz ahmed shovon</h1>
-    <div class="subtitle">
+    <h1 data-reveal style="--reveal-delay: 0ms;">imtiaz ahmed shovon</h1>
+    <div class="subtitle" data-reveal style="--reveal-delay: 70ms;">
         systems-focused engineer · cse student · tinkerer
     </div>
-    <div class="availability">
+    <div class="availability" data-reveal style="--reveal-delay: 140ms;">
         open to internships / part-time / freelance
     </div>
 </header>
 
-<div class="hr"></div>
+<main>
+<div class="hr" data-reveal="line" style="--reveal-delay: 190ms;"></div>
 
 <section id="contact">
-    <h2>contact</h2>
+    <h2 data-reveal style="--reveal-delay: 230ms;">contact</h2>
 
-    <div class="contact-list">
+    <div class="contact-list" data-reveal style="--reveal-delay: 280ms;">
         <a href="mailto:ia.shovon@tuta.io">email</a>
-        <a href="https://github.com/shovon05" target="_blank">github</a>
-        <a href="https://www.linkedin.com/in/shovon05/" target="_blank">linkedin</a>
-        <a href="https://coff.ee/shovon05" target="_blank">coffee</a>
+        <a href="https://github.com/shovon05" target="_blank" rel="noopener noreferrer">github</a>
+        <a href="https://www.linkedin.com/in/shovon05/" target="_blank" rel="noopener noreferrer">linkedin</a>
+        <a href="https://coff.ee/shovon05" target="_blank" rel="noopener noreferrer">coffee</a>
     </div>
 </section>
 
-<div class="hr"></div>
+<div class="hr" data-reveal="line" style="--reveal-delay: 320ms;"></div>
 
 <section id="skills">
-    <h2>skills</h2>
+    <h2 data-reveal style="--reveal-delay: 360ms;">skills</h2>
 
-    <div class="skill-row">
+    <div class="skill-row" data-reveal style="--reveal-delay: 400ms;">
         <div class="skill-label">languages</div>
         <div class="skill-value">
             java (primary), c++ (working knowledge), typescript
         </div>
     </div>
 
-    <div class="skill-row">
+    <div class="skill-row" data-reveal style="--reveal-delay: 450ms;">
         <div class="skill-label">tools & environment</div>
         <div class="skill-value">
             git & github, linux / unix-like systems, android system modification,
@@ -177,7 +391,7 @@ footer {
         </div>
     </div>
 
-    <div class="skill-row">
+    <div class="skill-row" data-reveal style="--reveal-delay: 500ms;">
         <div class="skill-label">core concepts</div>
         <div class="skill-value">
             oop, data structures & algorithms, system-level thinking,
@@ -186,44 +400,104 @@ footer {
     </div>
 </section>
 
-<div class="hr"></div>
+<div class="hr" data-reveal="line"></div>
 
 <section id="about">
-    <h2>about</h2>
+    <h2 data-reveal>about</h2>
 
-    <p>
+    <p data-reveal>
         i'm a computer science engineering student and a cs engineer in progress.
         i like working close to the system — things that interact with real
         constraints instead of abstractions floating in the air.
     </p>
 
-    <p>
+    <p data-reveal>
         i usually start solving problems away from the keyboard.
         pen, paper, rough diagrams, thought experiments.
         i try to understand how something should behave before
         telling a machine what to do.
     </p>
 
-    <p>
+    <p data-reveal>
         reliability and simplicity matter more to me than cleverness.
         if something works predictably and is easy to reason about,
         that’s a win.
     </p>
 
-    <p>
+    <p data-reveal>
         i spend a lot of time with linux, unix-like systems, android internals,
         custom roms and kernels — mostly for learning, breaking things,
         and then fixing them again.
     </p>
 </section>
+</main>
 
-<footer>
+<footer data-reveal>
     <p>
-        © <script>document.write(new Date().getFullYear())</script>
+        © <span id="year">2026</span>
         — continuously evolving, occasionally breaking things.
     </p>
 </footer>
 
 </div>
+
+<script>
+(() => {
+    const yearEl = document.getElementById('year');
+    if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+    }
+
+    if (!document.documentElement.classList.contains('js-motion')) {
+        return;
+    }
+
+    const targets = Array.from(document.querySelectorAll('[data-reveal]'));
+
+    const reveal = (el, delayMs) => {
+        if (typeof delayMs === 'number') {
+            el.style.setProperty('--reveal-delay', `${delayMs}ms`);
+        }
+        el.classList.add('is-visible');
+    };
+
+    if (!('IntersectionObserver' in window)) {
+        targets.forEach((el) => reveal(el));
+        return;
+    }
+
+    const viewportH = window.innerHeight || document.documentElement.clientHeight;
+    const observer = new IntersectionObserver(
+        (entries) => {
+            let batchIndex = 0;
+            for (const entry of entries) {
+                if (entry.isIntersecting) {
+                    reveal(entry.target, batchIndex * 55);
+                    batchIndex += 1;
+                    observer.unobserve(entry.target);
+                }
+            }
+        },
+        {
+            threshold: 0.1,
+            rootMargin: '0px 0px -20px 0px'
+        }
+    );
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            for (const el of targets) {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < viewportH * 0.92) {
+                    reveal(el);
+                } else {
+                    el.style.removeProperty('--reveal-delay');
+                    observer.observe(el);
+                }
+            }
+        });
+    });
+})();
+</script>
 </body>
 </html>
